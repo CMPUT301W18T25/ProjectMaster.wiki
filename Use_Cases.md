@@ -65,6 +65,7 @@ Exception:
 Exception 1: Requester has no internet connection
 1.1 Displays list of local tasks
 1.2 Displays warning message, saying that no connection is present
+
 Related artifacts: US01.01.02.01
 
 2. 
@@ -107,6 +108,7 @@ Exception 9: Tasks can’t be saved online (user doesn’t have internet connect
 		9.1 Local task list is updated
 		9.2 Once user regains internet connection, elastic-search database is          
    	                  synced with local list
+
 Related artifacts: US01.03.01
 
 3. 
@@ -146,6 +148,7 @@ Exception 6: Elastic-search database can’t be updated to delete task (user doe
 	     6.1 Local task list is updated to remove task
                  6.2 Once user regains internet connection, elastic-search database is synced
                        with local list
+
 Related artifacts: US01.04.01
 
 
@@ -166,6 +169,7 @@ Postconditions:
 Basic flow:
 1.	User clicks on a task
 2.	Details for the task are shown in a different view
+
 Related artifacts: US02.01.01
 
 
@@ -193,6 +197,7 @@ Exceptions:
 	Exception 3: Username is not unique, or username and/or contact info are not entered
 		3.1 App shows error message
 		3.2 User is prompted to re-enter correct information
+
 Related artifacts: US03.01.01
 
 7. 
@@ -219,6 +224,7 @@ Exceptions:
 	Exception 3: Username is not unique, or username and/or contact info are not entered
 		3.1 App shows error message
 		3.2 User is prompted to re-enter correct information
+
 Related artifacts: US03.02.01
 
 
@@ -236,6 +242,7 @@ Postconditions:
 Basic flow:
 1.	User clicks on another user profile
 2.	App displays info for that profile in a new view
+
 Related artifacts: US03.03.01
 
 Searching
@@ -260,6 +267,7 @@ Basic flow:
 Exception:
 	Exception 3: Provider enters an empty list of keywords
 		3.1 App causes search button to be greyed out until user enters 1 or more keywords
+
 Related artifacts: US04.01.01, US04.02.01
 
 		
@@ -290,6 +298,7 @@ Exception:
 	Exception 	6: Task was assigned while provider was bidding on it
 		6.1 App displays error message to provider, saying that the task is already assigned
 		6.2 App goes back to the search result list
+
 Related artifacts: US05.01.01
 
 
@@ -315,6 +324,7 @@ Basic flow:
 	5. System sends the bidding price to the requester and shows the lowest bidding price
 	6. Provider can change the bidding price based on other providers’ bidding price
 Exception:
+
 Related artifacts: US05.02.01
 
 
@@ -333,6 +343,7 @@ Basic flow:
 1.	The provider bid on the request’s task
 2.	Elastic-search database is updated with the newest bid information
 3.	The app rise the notification
+
 Related artifacts: US05.03.01
 
 
@@ -353,6 +364,7 @@ Basic flow:
 Exception:
 	Exception 2: There is no bidded tasks
 			2.1. Show “no bidded tasks”
+
 Related artifacts: US05.04.01
 
 		
@@ -370,6 +382,7 @@ Postconditions:
 Basic flow:
 1.	Task requester clicks on a single task from the task list (US 05.04.01)
 2.	App displays all bids of that task in a new view
+
 Related artifacts: US05.05.01
 
 4. 
@@ -403,6 +416,7 @@ Exception:
 		3.1 App navigates user back to home screen
 		3.2 Task status it not changed
 		3.3 Task provider is not notified
+
 Related artifacts: US05.06.01
 
 Use case name: Decline a bid on one task
@@ -425,6 +439,7 @@ Exception:
 	Exception 3: Requester is offline
 		3.1 Display warning message
 		3.2 Stay on current task view
+
 Related artifacts: US05.07.01
 	
 Task Assigned
@@ -444,6 +459,7 @@ Postconditions:
 Basic flow:
 1.	Task provider clicks on ‘View Assigned Tasks’
 2.	App displays list of all tasks assigned to the provider in a new view
+
 Related artifacts: US06.01.01
 
 4. 
@@ -463,6 +479,7 @@ Postconditions:
 Basic flow:
 1.	Task requester clicks on ‘View My Assigned Tasks’
 2.	App displays list of all tasks from requester that have been assigned to various providers
+
 Related artifacts: US06.02.01
 
 Task Done
@@ -485,6 +502,7 @@ Basic flow:
 2.	Requester sets status of task to be either done or requested
 3.	 If set to requested, task is incomplete, task is moved back to the list so that new providers can complete it
 4.	If set to done, then task is complete
+
 Related artifacts: US07.01.01
 
 Use case name: offline behavior
@@ -502,6 +520,7 @@ Basic flow:
 -	User add or edit tasks
 -	App stores the record into local database
 -	When the internet is back, the elastic-search database will be renewed
+
 Related artifacts: US08.01.01
 
 
@@ -521,6 +540,7 @@ Basic flow:
 1.User tap a photo
 2.System opens the photo in a new page
 Exceptions: NONE
+
 Related artifacts: US09.02.01
 
 Use case name: Upload a photo
@@ -544,6 +564,7 @@ Exceptions:
 	5.check for each photo that if it is larger than equal to 65536 bytes
 	5.1 if true then cancel upload current one
 	5.2 else upload it
+
 Related artifacts: US09.01.01, US09.03.01
 
 
@@ -570,6 +591,7 @@ Exception:
 	Exception 4: User has no internet connection
 		4.1 Saves changes locally
 		4.2 Syncs with server once internet connection has been regained
+
 Related artifacts: US10.01.01
 
 
