@@ -14,22 +14,25 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 
 
 1. 
-Use case name: Post a new task,*added photo and location
-Actors:
--	Task requester
-Goal: Add task to requester task list
-Triggers:
--	Requester clicks button to add new task
-Preconditions: 
--	Task requester has app
--	Task requester has signed in * 
--	Needs to specify title and brief description of task
--	base price
--	location*?
+###  Use case name: 
+Post a new task,*added photo and location
+###  Actors:
+Task requester
+### Goal: 
+Add task to requester task list
+### Triggers:
+Requester clicks button to add new task
+### Preconditions: 
+
+*	Task requester has app
+*	Task requester has signed in * 
+*	Needs to specify title and brief description of task
+*	base price
+*	location*?
 Postconditions:
 -	Task is added to existing task list
 -	Task status is changed to requested
-Basic flow:
+### Basic flow:
 1.	Requester clicks button to add new task
 2.	App prompts user for information about task (title, description)
 3.	Requester enters the desired information
@@ -39,53 +42,59 @@ Basic flow:
 7.	App checks information
 8.	Local task list for requester is updated
 9.	Elastic-search database is updated to include new task
-Exception:
-	Exception 3: User enters incorrect input
-     3.1 App shows message warning the user of the error
-     3.2 App goes back to step 2 of basic flow
-Related artifacts: US01.01.01
+### Exception:
+* Exception 3: User enters incorrect input
+*3.1 App shows message warning the user of the error
+*3.2 App goes back to step 2 of basic flow
+### Related artifacts: 
+US01.01.01
 
 1.5 
-Use case name : View the list of requesters’ tasks
-Actors: 
--	Task requester
-Goal: Show list of tasks that requester has requested
-Triggers: Clicks on button to view list of my tasks
-Preconditions: 
+### Use case name : 
+View the list of requesters’ tasks
+### Actors: 
+Task requester
+### Goal: 
+Show list of tasks that requester has requested
+### Triggers: 
+Clicks on button to view list of my tasks
+### Preconditions: 
 1.The requester is registered in the app and logged in.
 2. Tasks must belong to requester
 3. Requester must have requested at least 1 task
-Postconditions:
+### Postconditions:
 1.The requester views all his requested tasks
 2.Tasks are viewable
- Basic flow:
+### Basic flow:
 	1. Requester clicks on ‘View my tasks’
 	2. App displays list of tasks that belong to the requester
-Exception:
-Exception 1: Requester has no internet connection
-1.1 Displays list of local tasks
-1.2 Displays warning message, saying that no connection is present
-
-Related artifacts: US01.01.02.01
+### Exception:
+*Exception 1: Requester has no internet connection
+*1.1 Displays list of local tasks
+*1.2 Displays warning message, saying that no connection is present
+### Related artifacts: 
+US01.01.02.01
 
 2. 
-Use case name: Edit a task *added photo and location
-Actors:
--	Task requester
--	Pre-existing task
-Goal: Edit an existing task
-Triggers:
--	Requester clicks an existing task
-Preconditions: 
--	Need an existing task
--	Task requester has signed in * 
--	Task status is not done and accepted *
--	Requester clicks on task
-Postconditions:
--	Task is edited
--	Local task list is changed to display updated task
--	Task on elasticsearch database is updated
-Basic flow:
+### Use case name: 
+Edit a task *added photo and location
+### Actors:
+*Task requester
+*Pre-existing task
+### Goal: 
+Edit an existing task
+### Triggers:
+Requester clicks an existing task
+### Preconditions: 
+* Need an existing task
+* Task requester has signed in * 
+* Task status is not done and accepted *
+* Requester clicks on task
+### Postconditions:
+* Task is edited
+* Local task list is changed to display updated task
+* Task on elasticsearch database is updated
+### Basic flow:
 1.	Requester clicks on existing task
 2.	App shows details for that task
 3.	Requester clicks on ‘Edit Task’ button
@@ -97,19 +106,17 @@ Basic flow:
 9.	Task is updated
 10.	Local task list is updated to show newly edited task
 11.	Elastic-search database is updated to include edited task when Internet is available
-Exception:
+### Exception:
 	Some unexpected actions?*
-Exception 5: User enters incorrect input
-     5.1 App shows message warning the user of the error
-     5.2 App goes back to step 4 of basic flow
-Exception: User cancels edit request
--	App goes back to home screen
-Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)
-		9.1 Local task list is updated
-		9.2 Once user regains internet connection, elastic-search database is          
-   	                  synced with local list
-
-Related artifacts: US01.03.01
+*Exception 5: User enters incorrect input
+*5.1 App shows message warning the user of the error
+*5.2 App goes back to step 4 of basic flow
+*Exception: User cancels edit request
+*App goes back to home screen
+*Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)
+*9.1 Local task list is updated
+*9.2 Once user regains internet connection, elastic-search database is synced with local list
+### Related artifacts: US01.03.01
 
 3. 
 Use case name: Delete a task
