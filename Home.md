@@ -1,2 +1,5 @@
 Welcome to the ProjectMaster wiki!
-[Use Cases](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Use_Cases)
+#Requirements Specification
+## [Use Cases](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Use_Cases)
+## [User Interface and Storyboard](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Test_Cases)
+#Release Planning
