@@ -600,6 +600,29 @@ Exception:
 
 Related artifacts: US10.01.01
 
+4. 
+Use case name: View geolocation of a task
+Actors:
+-	Task provider
+Goal: Find a task on map
+Triggers:
+-	Clicks ‘Geolocation’ button
+Preconditions: 
+-	Must be a registered user
+-	Tasks must be registered or bidded
+-	Task must have an assigned location
+-	Internet connection
+Postconditions:
+-	Provider is shown a map with locations of the task
+Basic flow:
+1.	Provider clicks on ‘Find tasks’ button
+2.	App displays map with tickers and labels for the task
+Exception:
+	Exception 4: User has no internet connection
+		4.1 App displays error messag3e saying that connection is required
+		4.2 Map is not shown
+
+Related artifacts: US10.02.01
 
 4. 
 Use case name: Display tasks of all geolocation within 5km of current position on map
