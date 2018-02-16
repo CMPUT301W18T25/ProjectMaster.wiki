@@ -126,7 +126,7 @@
 | **Trigger** |Clicks on button to view list of bidding tasks  |
 | **PreCondition** |1.The provider is registered in the app and logged in.<br>2. Task must be bidded on by provider<br>3. Task status must be either assigned or bidded  |
 | **PostCondition**|1.The provider view all the bidded tasks |
-| **Flow** |1. Provider clicks on the 'view bidded tasks' button<br>3. System provides information of every bidded tasks, including its task requester username, title, status, lowest bid so far, and my bid |
+| **Flow** |1. Provider clicks on the 'view history' button<br>3. System provides information of all the bidded tasks, and each one has its task requester username, title, status, lowest bid so far, and my bid |
 | **Related Artifacts** |US05.02.01 |
 
 ##### Use Case 12: notified of a bid on the tasks
@@ -184,7 +184,7 @@
 | **Trigger** |Requester clicks on decline button of a bid  |
 | **PreCondition** |The provider is registered in the app and logged in <br>Task belongs to requester<br>App is connected to Internet |
 | **PostCondition**|The declined bid is deleted (Do we need to notify provider?) |
-| **Flow** |1.Task requester clicks on decline button<br>2.The bid disappears in current task<br>3.System updates task info on server  |
+| **Flow** |1. Task requester click on 'view or edit' button 2. The app shows the list of the tasks 3.Task requester clicks into one task and click on 'delete' button<br>2.The bid disappears in current task<br>3.System updates task info on server  |
 | **Exceptions** |3: Requester is offline<br>3.1 Display warning message<br>3.2 Stay on current task view <br> | |
 | **Related Artifacts** |US05.07.01 |
 
