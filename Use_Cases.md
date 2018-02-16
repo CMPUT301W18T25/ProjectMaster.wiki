@@ -6,9 +6,9 @@
 | **Trigger** | Requester clicks button to add new task|
 | **PreCondition** | Task requester has app; Task requester has signed in;Needs to specify title and brief description of task; base price|
 | **PostCondition**| 1. Task is added to existing task list <br>2.Task status is changed to requested |
-| **Flow** |1.	Requester clicks button to add new task<br>2.App prompts user for information about task (title, description)<br>3.Requester enters the desired information<br>4.Requester can optionally add list of photos under 65536 bytes<br>5.Requester can optionally add geolocation of location of task<br>6.Requester clicks finish button<br>7.App checks information<br>8.Local task list for requester is updated<br>9.Elasticsearch database is updated to include new task|
-| **Exceptions** | Exception 3: User enters incorrect input<br>3.1 App shows message warning the user of the error<br>3.2 App goes back to step 2 of basic flow| |
-| **Related Artifacts** |US01.01.01|
+| **Flow** |1.	Requester clicks button to add new task<br>2.App prompts user for information about task (title, description)<br>3.Requester enters the desired task title and descriptions<br>4.Requester can optionally add list of photos under 65536 bytes<br>5.Requester can optionally add geolocation of location of task<br>6.Requester clicks finish button<br>7.App checks information<br>8.Local task list for requester is updated<br>9.Elasticsearch database is updated to include new task|
+| **Exceptions** | Exception 3: User enters incorrect input<br>3.1 App shows message warning the user of the error<br>3.2 App goes back to step 2 of basic flow<br>3.2 The task title exceeds 30 chars<br>3.3 descriptions exceeds 300 chars| |
+| **Related Artifacts** |US01.01.01, US01.01.02, US01.01.03|
 ##### Use Case 2:  View the list of requesters’ tasks
 |  Category | Description |   
 |---|---|  
@@ -113,20 +113,20 @@
 | **Trigger** |Send the bid price to the requester  |
 | **PreCondition** |The provider is registered in the app and logged in<br>Task provider must be connected to the internet |
 | **PostCondition**|Elastic-search database is updated <br>Task requester is notified of the new bid |
-| **Flow** |1.	The task provider clicks on the task that he wishes to bid on<br>2.	App displays details for that app, as well as a prompt asking for a bid price<br>3.	Provider enters bid price<br>4.	Provider selects ‘Bid on task’<br>5.	Task requester is notified on the new bid<br>6.	Elastic-search database is updated to display new bid amount|
+| **Flow** |1.	The task provider clicks on the task that he wishes to bid on<br>2.	App displays details for that app, as well as a prompt asking for a bid price<br>3.Provider enters bid price<br>4.	Provider selects ‘Bid on task’<br>5.Task requester is notified on the new bid<br>6.Elastic-search database is updated to display new bid amount|
 | **Exceptions** |	Exception 4: Provider enters incorrect bid price format<br>4.1 App will display error message<br>4.2 App goes back to step 2<br>6: Task was assigned while provider was bidding on it<br>6.1 App displays error message to provider, saying that the task is already assigned<br>6.2 App goes back to the search result list | |
 | **Related Artifacts** |US05.01.01 |	
 	
 
-##### Use Case 11: View the result of bidding
+##### Use Case 11: View a list of tasks that the provider has bidded on
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |Task provider |
 | **Goal** |Show list of tasks that provider has bidden on  |
 | **Trigger** |Clicks on button to view list of bidding tasks  |
 | **PreCondition** |1.The provider is registered in the app and logged in.<br>2. Task must be bidded on by provider<br>3. Task status must be either assigned or bidded  |
-| **PostCondition**|1.	The driver sends a bid to the requester<br>2.	On the map/history list, the task renews the status to ‘bidding’   |
-| **Flow** |1. Provider sees the requests nearby or the provider searches some specific task<br>2. Provider chooses a task<br>3. System provides information of the task and ask for bidding price<br>4. Provider gives a bidding price and submits it.<br>5. System sends the bidding price to the requester and shows the lowest bidding price<br>6. Provider can change the bidding price based on other providers’ bidding price <br> |
+| **PostCondition**|1.The provider view all the bidded tasks |
+| **Flow** |1. Provider clicks on the 'view bidded tasks' button<br>3. System provides information of every bidded tasks, including its task requester username, title, status, lowest bid so far, and my bid |
 | **Related Artifacts** |US05.02.01 |
 
 ##### Use Case 12: notified of a bid on the tasks
