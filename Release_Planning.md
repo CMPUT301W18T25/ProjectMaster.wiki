@@ -1,3 +1,5 @@
+# Release Planning - Project Breakdown
+![](/Users/julianstys/Documents/CMPUT301/project/Release_Plan.pdf)
 # /***************************************/
 # /***************************************/
 # Project 2 & 3 should not be included
