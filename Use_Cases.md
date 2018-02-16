@@ -1,4 +1,4 @@
-##### Use Case 1:  Post a new task,*added photo and location
+##### Use Case 1:  Post a new task
 |  Category | Description |   
 |---|---|  
 | **Participating Actors** | Task requester|
@@ -21,7 +21,7 @@
 | **Exceptions** |1. Requester has no internet connection<br>1.1 Displays list of local tasks<br>1.2 Displays warning message, saying that no connection is present| |
 | **Related Artifacts** |US01.02.01|
 
-##### Use Case 3: Edit a task *added photo and location
+##### Use Case 3: Edit a task 
 |  Category | Description |   
 |---|---|  
 | **Participating Actors** | Task requester|
@@ -33,7 +33,7 @@
 | **Exceptions** |5.1User enters incorrect input<br>5.2 App shows message warning the user of the error<br>5.2 App goes back to step 4 of basic flow<br>Exception: User cancels edit request<br>App goes back to home screen<br>Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)<br>9.1 Local task list is updated<br>9.2 Once user regains internet connection, elastic-search database is synced with local list| |
 | **Related Artifacts** |US01.03.01|
 
-##### Use Case 4: Delete a task *added photo and location
+##### Use Case 4: Delete a task 
 |  Category | Description |   
 |---|---|  
 | **Participating Actors** | Task requester|
