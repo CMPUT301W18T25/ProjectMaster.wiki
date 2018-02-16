@@ -141,55 +141,28 @@
 | **Flow** |1.	The provider bid on the request’s task<br>2.	Elastic-search database is updated with the newest bid information<br>3.	The app rise the notification|
 | **Related Artifacts** |US05.03.01 |
 
-##### Use Case 13:
+##### Use Case 13: View my bidded tasks
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |  |
-| **Goal** |  |
-| **Trigger** |  |
-| **PreCondition** | <br> |
-| **PostCondition**| <br> |
-| **Flow** | <br> |
-| **Exceptions** | <br> | |
-| **Related Artifacts** | |
+| **Participating Actors** |Task requester  |
+| **Goal** |Allows requester to view all his bidded tasks  |
+| **Trigger** |Requester presses the button to view the bidded  |
+| **PreCondition** |The provider is registered in the app and logged in <br>Task provider must be connected to the internet |
+| **PostCondition**|List of bidded tasks are shown |
+| **Flow** |1.The task provider clicks on the button to show bidded tasks<br>2.App displays all his bidded tasks in list  |
+| **Exceptions** |2: There is no bidded tasks<br>2.1. Show “no bidded tasks” <br> | |
+| **Related Artifacts** |US05.04.01 |
 
-Use case name: View my bidded tasks
-Actors: 
--	Task requester
-Goal: Allows requester to view all his bidded tasks
-Triggers: 
--	Requester presses the button to view the bidded
-Preconditions: 
--	The provider is registered in the app and logged in
--	Task provider must be connected to the internet
-Postconditions:
--	List of bidded tasks are shown
-Basic flow:
-1.The task provider clicks on the button to show bidded tasks
-2.App displays all his bidded tasks in list
-Exception:
-	Exception 2: There is no bidded tasks
-			2.1. Show “no bidded tasks”
-
-Related artifacts: US05.04.01
-
-		
-Use case name: View bids on one task
-Actors: 
--	Task requester
-Goal: Allows requester to view all bids on a single one his tasks
-Triggers: 
--	Requester clicks on a task from the task list 
-Preconditions: 
--	The provider is registered in the app and logged in
--	Task requester must be in the task list view
-Postconditions:
--	
-Basic flow:
-1.	Task requester clicks on a single task from the task list (US 05.04.01)
-2.	App displays all bids of that task in a new view
-
-Related artifacts: US05.05.01
+##### Use Case 14: View bids on one task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task requester  |
+| **Goal** |Allows requester to view all bids on a single one his tasks  |
+| **Trigger** |Requester clicks on a task from the task list   |
+| **PreCondition** |The provider is registered in the app and logged in <br>Task requester must be in the task list view |
+| **PostCondition**|None |
+| **Flow** |1.	Task requester clicks on a single task from the task list (US 05.04.01)<br>2.	App displays all bids of that task in a new view |
+| **Related Artifacts** |US05.05.01 |
 
 4. 
 Use case name: Accept a bid from provider
