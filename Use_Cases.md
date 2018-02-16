@@ -24,7 +24,7 @@
 ##### Use Case 3: Edit a task *added photo and location
 |  Category | Description |   
 |---|---|  
-| **Participating Actors** | Task requester,Pre-existing task|
+| **Participating Actors** | Task requester|
 | **Goal** |Edit an existing task|
 | **Trigger** |Requester clicks an existing task|
 | **PreCondition** |Need an existing task<br>Task requester has signed in<br>Task status is not done and accepted <br>Requester clicks on task|
@@ -36,7 +36,7 @@
 ##### Use Case 4: Delete a task *added photo and location
 |  Category | Description |   
 |---|---|  
-| **Participating Actors** | Task requester,Pre-existing task,Assume some status?|
+| **Participating Actors** | Task requester|
 | **Goal** |Delete an existing task|
 | **Trigger** |Requester clicks an existing task|
 | **PreCondition** |Need an existing task<br>Task requester has signed in <br>Task status is NOT accepted <br>Requester clicks on task|
@@ -48,7 +48,7 @@
 ##### Use Case 5: View details of an existing task
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Existing task, Task requester or task provider  |
+| **Participating Actors** |User|
 | **Goal** |View the details of a pre-existing task  |
 | **Trigger** | User clicks on an existing task to view that task’s details |
 | **PreCondition** | There is at least one task in task list |
@@ -60,7 +60,7 @@
 ##### Use Case 6: Making user profile
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Any user  |
+| **Participating Actors** |User  |
 | **Goal** |Creates a new profile for a user  |
 | **Trigger** |User clicks on create new profile  |
 | **PreCondition** |User must be on app |
@@ -72,7 +72,7 @@
 ##### Use Case 7: Editing contact information from profile
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Any user |
+| **Participating Actors** |User |
 | **Goal** |Edit contact information of current user  |
 | **Trigger** |User clicks on edit profile  |
 | **PreCondition** |User must have an existing profile |
@@ -84,7 +84,7 @@
 ##### Use Case 8: Accessing another user profile
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Any user  |
+| **Participating Actors** |User  |
 | **Goal** |Access the information of another user profile  |
 | **Trigger** |User clicks on an another user’s profile  |
 | **PreCondition** |User knows where an another user’s profile is |
@@ -92,8 +92,7 @@
 | **Flow** |1.	User clicks on another user profile <br>2.	App displays info for that profile in a new view |
 | **Related Artifacts** |US03.03.01 |
 
-#### Searching
-##### Use Case 9:
+##### Use Case 9: Searching
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |Task provider  |
@@ -122,7 +121,7 @@
 ##### Use Case 11: View the result of bidding
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Task provider, At least 1 task must be present  |
+| **Participating Actors** |Task provider |
 | **Goal** |Show list of tasks that provider has bidden on  |
 | **Trigger** |Clicks on button to view list of bidding tasks  |
 | **PreCondition** |1.The provider is registered in the app and logged in.<br>2. Task must be bidded on by provider<br>3. Task status must be either assigned or bidded  |
@@ -168,7 +167,7 @@
 ##### Use Case 15: Accept a bid from provider
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Registered task from requester, Task requester  |
+| **Participating Actors** |Task requester  |
 | **Goal** |Accepting a bid given by a provider for a certain task  |
 | **Trigger** |Task requester accepts a bid from provider  |
 | **PreCondition** |There exists some task from requester<br>There is a bid on that task<br>Task status must be bidding <br>internet?*  |
@@ -193,7 +192,7 @@
 ##### Use Case 17: View list of tasks that provider is assigned
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Registered task from requester, Task provider  |
+| **Participating Actors** |Task provider  |
 | **Goal** |Display current tasks assigned to a task provider  |
 | **Trigger** |Task provider clicks on button to show all of his tasks  |
 | **PreCondition** |Provider has at least 1 task assigned to him <br>internet?* |
@@ -204,7 +203,7 @@
 ##### Use Case 18: View list of assigned tasks of a  requester
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |At least 1 assigned task from requester, Task requester  |
+| **Participating Actors** |Task requester  |
 | **Goal** |Display tasks from task requester that have been assigned to providers  |
 | **Trigger** |Requester requests for the list  |
 | **PreCondition** |Requester has at least 1 task that has been assigned<br>internet?*  |
@@ -216,7 +215,7 @@
 ##### Use Case 19: Set complete status of task
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Complete task, Task requester  |
+| **Participating Actors** |Task requester  |
 | **Goal** |Set status of a complete task  |
 | **Trigger** |Sets status  |
 | **PreCondition** |Requester must have an assigned task <br>internet?* |
@@ -227,7 +226,7 @@
 ##### Use Case 20: offline behavior
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Any user  |
+| **Participating Actors** |User  |
 | **Goal** |add or edit tasks while off the network, and have changes synchronized once the Internet is good  |
 | **Trigger** |add or edit tasks  |
 | **PreCondition** |lose internet <br>the user needs to add or edit the tasks |
@@ -263,7 +262,7 @@
 ##### Use Case 23: Set geolocation of task
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Existing task, Task requester  |
+| **Participating Actors** |Task requester  |
 | **Goal** |Set geolocation to an existing task  |
 | **Trigger** |Clicks ‘Add Geolocation’ button  |
 | **PreCondition** |Must have pre-existing task <br>internet?* |
@@ -287,7 +286,7 @@
 ##### Use Case 25: Display tasks of all geolocation within 5km of current position on map
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Existing task, Task provider  |
+| **Participating Actors** |Task provider  |
 | **Goal** |Find all tasks on a map  |
 | **Trigger** |Clicks ‘Find Tasks’ button  |
 | **PreCondition** |1. Must be a registered user<br>2. Tasks must be registered or bidded<br>3. Task must have an assigned location<br>4. Internet connection <br> |
