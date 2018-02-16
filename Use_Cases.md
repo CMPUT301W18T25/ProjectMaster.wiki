@@ -34,7 +34,7 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 | **Exceptions** |1. Requester has no internet connection<br>1.1 Displays list of local tasks<br>1.2 Displays warning message, saying that no connection is present| |
 | **Related Artifacts** |US01.02.01|
 
-##### Use Case 2: Edit a task *added photo and location
+##### Use Case 3: Edit a task *added photo and location
 |  Category | Description |   
 |---|---|  
 | **Participating Actors** | Task requester,Pre-existing task|
@@ -45,82 +45,42 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 | **Flow** |1.	Requester clicks on existing task<br>2.	App shows details for that task<br>3.	Requester clicks on ‘Edit Task’ button<br>4.	Requester inputs changes he wants for task<br>5.	Requester can optionally add/edit list of photos under 65536 bytes<br>6.	Requester can optionally add/edit geolocation of location of task<br>7.	User accepts task changes<br>8.	App checks for errors in user input<br>9.	Task is updated<br>10.	Local task list is updated to show newly edited task<br>11.Elastic-search database is updated to include edited task when Internet is available|
 | **Exceptions** |5.1User enters incorrect input<br>5.2 App shows message warning the user of the error<br>5.2 App goes back to step 4 of basic flow<br>Exception: User cancels edit request<br>App goes back to home screen<br>Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)<br>9.1 Local task list is updated<br>9.2 Once user regains internet connection, elastic-search database is synced with local list| |
 | **Related Artifacts** |US01.03.01|
-## <3>
-### Use case name: 
-### Actors:
 
-### Goal: 
-### Triggers:
-### Preconditions: 
+##### Use Case 4: Delete a task *added photo and location
+|  Category | Description |   
+|---|---|  
+| **Participating Actors** | Task requester,Pre-existing task,Assume some status?|
+| **Goal** |Delete an existing task|
+| **Trigger** |Requester clicks an existing task|
+| **PreCondition** |Need an existing task<br>Task requester has signed in <br>Task status is NOT accepted <br>Requester clicks on task|
+| **PostCondition**| 1.Task is delete<br>2.Task list is changed to display updated task<br>3.Task on elastic-search database if deleted|
+| **Flow** |1.	Requester clicks on existing task<br>2.	App shows details for that task<br>3.	Requester clicks on Delete Task’ button<br>4.	App prompts user if he really wants to delete task<br>5.	User clicks yes/no<br>6.	Task is deleted<br>7.	Local task list is updated to delete task<br>8.	Elastic-search database is updated|
+| **Exceptions** |Exception 5: User clicks ‘no’ when asked if they want to delete task<br>*5.1 Task is not deleted<br>5.2 App goes back to home screen<br>6: Elastic-search database can’t be updated to delete task (user doesn’t have Internet connection)<br>6.1 Local task list is updated to remove task<br>6.2 Once user regains internet connection, elastic-search database is synced with local list| |
+| **Related Artifacts** |US01.04.01|
 
-### Postconditions:
-
-### Basic flow:
-
-### Exception:
-
-### Related artifacts: US01.03.01
-
-## <4>
-### Use case name: Delete a task
-### Actors:
-*	Task requester
-*	Pre-existing task
-*	Assume some status?*
-### Goal: Delete an existing task
-### Triggers:
-Requester clicks an existing task
-### Preconditions: 
-*	Need an existing task
-*	Task requester has signed in * 
-*	Task status is NOT accepted *
-*	Requester clicks on task
-### Postconditions:
-*	Task is delete
-*	Task list is changed to display updated task
-*	Task on elastic-search database if deleted
-### Basic flow:
-1.	Requester clicks on existing task
-2.	App shows details for that task
-3.	Requester clicks on Delete Task’ button
-4.	App prompts user if he really wants to delete task
-5.	User clicks yes/no
-6.	Task is deleted
-7.	Local task list is updated to delete task
-8.	Elastic-search database is updated
-### Exception:
-	*Some unexpected actions?*
-*Exception 5: User clicks ‘no’ when asked if they want to delete task
-     *5.1 Task is not deleted
-     *5.2 App goes back to home screen
-*Exception 6: Elastic-search database can’t be updated to delete task (user doesn’t have Internet connection)
-	   *6.1 Local task list is updated to remove task
-           *6.2 Once user regains internet connection, elastic-search database is synced with local list
-### Related artifacts: 
-US01.04.01
+##### Use Case 5: View details of an existing task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Existing task, Task requester or task provider  |
+| **Goal** |View the details of a pre-existing task  |
+| **Trigger** | User clicks on an existing task to view that task’s details |
+| **PreCondition** | There is at least one task in task list |
+| **PostCondition**|1. User can see the details of a given task<br>2. Edit and delete button are shown|
+| **Flow** |1.	User clicks on a task <br>2.	Details for the task are shown in a different view|
+| **Related Artifacts** |US02.01.01 |
 
 
-
-## <5>
-### Use case name: View details of an existing task
-### Actors:
--	Existing task
--	Task requester or task provider
-### Goal: View the details of a pre-existing task
-### Triggers:
--	User clicks on an existing task to view that task’s details
-### Preconditions: 
--	There is at least one task in task list
-### Postconditions:
--	User can see the details of a given task
--	Edit and delete button are shown
-### Basic flow:
-1.	User clicks on a task
-2.	Details for the task are shown in a different view
-
-### Related artifacts: 
-US02.01.01
-
+##### Use Case 4:
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |  |
+| **Goal** |  |
+| **Trigger** |  |
+| **PreCondition** | <br> |
+| **PostCondition**| <br> |
+| **Flow** | <br> |
+| **Exceptions** | <br> | |
+| **Related Artifacts** | |
 
 Users Profile
 ## 6. 
@@ -612,3 +572,16 @@ Exception:
 		4.2 Map is not shown
 
 Related artifacts: Wow
+
+
+##### Use Case 4:
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |  |
+| **Goal** |  |
+| **Trigger** |  |
+| **PreCondition** | <br> |
+| **PostCondition**| <br> |
+| **Flow** | <br> |
+| **Exceptions** | <br> | |
+| **Related Artifacts** | |
