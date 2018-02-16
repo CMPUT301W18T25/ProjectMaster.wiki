@@ -164,40 +164,30 @@
 | **Flow** |1.	Task requester clicks on a single task from the task list (US 05.04.01)<br>2.	App displays all bids of that task in a new view |
 | **Related Artifacts** |US05.05.01 |
 
-4. 
-Use case name: Accept a bid from provider
-Actors:
--	Registered task from requester
--	Task requester
-Goal: Accepting a bid given by a provider for a certain task
-Triggers:
--	Task requester accepts a bid from provider
-Preconditions: 
--	There exists some task from requester
--	There is a bid on that task
--	Task status must be bidding 
--	internet?*
-Postconditions:
--	Task requester pays the task provider the amount that was bid on the service
--	Change task status to assigned
--	Notify task provider that his bid has accepted
-Basic flow:
-1.	Requester clicks on a task
-2.	Selects ‘Accept Bid’ option for lowest bid in task details
-3.	App prompts user if he wants to accept bid (yes/no popup)
-4.	User selects either yes or no from popup message
-5.	Task status is changed to assigned
-6.	Task provider is notified of the task assigned to him
-7.	Local task list is updated to task status
-8.	Elastic-search database is updated with status
-Exception:
-	Exception 3: User presses ‘no’ on popup
-		3.1 App navigates user back to home screen
-		3.2 Task status it not changed
-		3.3 Task provider is not notified
 
-Related artifacts: US05.06.01
+##### Use Case 15: Accept a bid from provider
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Registered task from requester, Task requester  |
+| **Goal** |Accepting a bid given by a provider for a certain task  |
+| **Trigger** |Task requester accepts a bid from provider  |
+| **PreCondition** |There exists some task from requester<br>There is a bid on that task<br>Task status must be bidding <br>internet?*  |
+| **PostCondition**|Task requester pays the task provider the amount that was bid on the service<br>Change task status to assigned<br>Notify task provider that his bid has accepted |
+| **Flow** |1.	Requester clicks on a task<br>2.	Selects ‘Accept Bid’ option for lowest bid in task details<br>3.	App prompts user if he wants to accept bid (yes/no popup)<br>4.	User selects either yes or no from popup message<br>5.	Task status is changed to assigned<br>6.	Task provider is notified of the task assigned to him<br>7.	Local task list is updated to task status<br>8.	Elastic-search database is updated with status  |
+| **Exceptions** |3: User presses ‘no’ on popup<br>3.1 App navigates user back to home screen<br>3.2 Task status it not changed<br>3.3 Task provider is not notified <br> | |
+| **Related Artifacts** |US05.06.01 |
 
+##### Use Case 16:
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |  |
+| **Goal** |  |
+| **Trigger** |  |
+| **PreCondition** | <br> |
+| **PostCondition**| <br> |
+| **Flow** | <br> |
+| **Exceptions** | <br> | |
+| **Related Artifacts** | |
 Use case name: Decline a bid on one task
 Actors: 
 -	Task requester
