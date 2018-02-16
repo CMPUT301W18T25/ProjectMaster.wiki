@@ -1,10 +1,12 @@
 # Terms
 
-**Requester** is a contextual definition of a user, specific to the frame of reference when referring to items in another user's inventory. I.E: when a user is looking through another user's inventory to find something they wish to obtain in a trade
+**Requester** refers to a user who posts a task to be completed by the provider and accepts service from providers who bid on the requesters task. 
 
-**Provider** is a contextual definition of a user, specific to the same frame of reference of an owner, while referring to other users who they have confirmed the existence of a relationship with, and whose inventories they are able to browse as they search for items to make a trade.
+**Provider** refers to a user who bids on tasks posted by the requester. If their bid is accepted, the provider is required to complete that task at the discretion of the requester
 
-**User** is the account that logged in the app.
+**User** is anyone who is currently using the app. The user can be a requester and/or a provider
+
+**Task** is a service established by the requester that is fulfilled by the provider. The requester a description and any further details, and the provider completes this task in accordance with these details once his/her bid has been accepted for this task by the requester. 
 
 # License
 
