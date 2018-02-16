@@ -177,263 +177,138 @@
 | **Exceptions** |3: User presses ‘no’ on popup<br>3.1 App navigates user back to home screen<br>3.2 Task status it not changed<br>3.3 Task provider is not notified <br> | |
 | **Related Artifacts** |US05.06.01 |
 
-##### Use Case 16:
+##### Use Case 16: Decline a bid on one task
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |  |
-| **Goal** |  |
-| **Trigger** |  |
-| **PreCondition** | <br> |
-| **PostCondition**| <br> |
-| **Flow** | <br> |
-| **Exceptions** | <br> | |
-| **Related Artifacts** | |
-Use case name: Decline a bid on one task
-Actors: 
--	Task requester
-Goal: Decline a bid of one of his own task
-Triggers: 
--	Requester clicks on decline button of a bid
-Preconditions: 
--	The provider is registered in the app and logged in
--	Task belongs to requester
--	App is connected to Internet
-Postconditions:
--	The declined bid is deleted (Do we need to notify provider?)
-Basic flow:
-1.Task requester clicks on decline button
-2.The bid disappears in current task
-3.System updates task info on server
-Exception:
-	Exception 3: Requester is offline
-		3.1 Display warning message
-		3.2 Stay on current task view
+| **Participating Actors** |Task requester  |
+| **Goal** |Decline a bid of one of his own task  |
+| **Trigger** |Requester clicks on decline button of a bid  |
+| **PreCondition** |The provider is registered in the app and logged in <br>Task belongs to requester<br>App is connected to Internet |
+| **PostCondition**|The declined bid is deleted (Do we need to notify provider?) |
+| **Flow** |1.Task requester clicks on decline button<br>2.The bid disappears in current task<br>3.System updates task info on server  |
+| **Exceptions** |3: Requester is offline<br>3.1 Display warning message<br>3.2 Stay on current task view <br> | |
+| **Related Artifacts** |US05.07.01 |
 
-Related artifacts: US05.07.01
-	
-Task Assigned
-4. 
-Use case name: View list of tasks that provider is assigned
-Actors:
--	Registered task from requester
--	Task provider
-Goal: Display current tasks assigned to a task provider
-Triggers:
--	Task provider clicks on button to show all of his tasks
-Preconditions: 
--	Provider has at least 1 task assigned to him
--	internet?*
-Postconditions:
--	Task provider can view all tasks assigned to him
-Basic flow:
-1.	Task provider clicks on ‘View Assigned Tasks’
-2.	App displays list of all tasks assigned to the provider in a new view
+#### Task Assigned
+##### Use Case 17: View list of tasks that provider is assigned
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Registered task from requester, Task provider  |
+| **Goal** |Display current tasks assigned to a task provider  |
+| **Trigger** |Task provider clicks on button to show all of his tasks  |
+| **PreCondition** |Provider has at least 1 task assigned to him <br>internet?* |
+| **PostCondition**|Task provider can view all tasks assigned to him  |
+| **Flow** |1.	Task provider clicks on ‘View Assigned Tasks’<br>2.	App displays list of all tasks assigned to the provider in a new view |
+| **Related Artifacts** |US06.01.01 |
 
-Related artifacts: US06.01.01
+##### Use Case 18: View list of assigned tasks of a  requester
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |At least 1 assigned task from requester, Task requester  |
+| **Goal** |Display tasks from task requester that have been assigned to providers  |
+| **Trigger** |Requester requests for the list  |
+| **PreCondition** |Requester has at least 1 task that has been assigned<br>internet?*  |
+| **PostCondition**|Task requester can view all tasks that have been assigned to providers <br>Task list presents provider username, task title, status and bid |
+| **Flow** |1.	Task requester clicks on ‘View My Assigned Tasks’<br>2.	App displays list of all tasks from requester that have been assigned to various providers  |
+| **Related Artifacts** |US06.02.01 |
 
-4. 
-Use case name: View list of assigned tasks of a  requester
-Actors:
--	At least 1 assigned task from requester
--	Task requester
-Goal: Display tasks from task requester that have been assigned to providers
-Triggers:
--	Requester requests for the list
-Preconditions: 
--	Requester has at least 1 task that has been assigned
--	internet?*
-Postconditions:
--	Task requester can view all tasks that have been assigned to providers
--	Task list presents provider username, task title, status and bid
-Basic flow:
-1.	Task requester clicks on ‘View My Assigned Tasks’
-2.	App displays list of all tasks from requester that have been assigned to various providers
+#### Task Done
+##### Use Case 19: Set complete status of task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Complete task, Task requester  |
+| **Goal** |Set status of a complete task  |
+| **Trigger** |Sets status  |
+| **PreCondition** |Requester must have an assigned task <br>internet?* |
+| **PostCondition**|Task status turns to either ‘done’ or ‘requested’ |
+| **Flow** |1.	Requester opens details for a task that has been completed by provider<br>2.	Requester sets status of task to be either done or requested<br>3.	 If set to requested, task is incomplete, task is moved back to the list so that new providers can complete it<br>4.	If set to done, then task is complete |
+| **Related Artifacts** |US07.01.01 |
 
-Related artifacts: US06.02.01
+##### Use Case 20: offline behavior
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Any user  |
+| **Goal** |add or edit tasks while off the network, and have changes synchronized once the Internet is good  |
+| **Trigger** |add or edit tasks  |
+| **PreCondition** |lose internet <br>the user needs to add or edit the tasks |
+| **PostCondition**|the local database/file is renewed <br>when the app is online, the elastic-search database will be renewed based on the local record |
+| **Flow** |1. App loses the internet <br>2. User add or edit tasks<br>3. App stores the record into local database<br>4. When the internet is back, the elastic-search database will be renewed |
+| **Related Artifacts** |US08.01.01 |
 
-Task Done
+#### Photographs
+##### Use Case 21: View a photo
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task provider, Task requester  |
+| **Goal** |View full image of a attached photo  |
+| **Trigger** |Click on a photo  |
+| **PreCondition** |A task view is opened |
+| **PostCondition**|A full image is displayed in a new page |
+| **Flow** |1.User tap a photo<br>2.System opens the photo in a new page  |
+| **Related Artifacts** |US09.02.01 |
 
-4. 
-Use case name: Set complete status of task
-Actors:
--	Complete task
--	Task requester
-Goal: Set status of a complete tas
-Triggers:
--	Sets status
-Preconditions: 
--	Requester must have an assigned task
--	internet?*
-Postconditions:
--	Task status turns to either ‘done’ or ‘requested’
-Basic flow:
-1.	Requester opens details for a task that has been completed by provider
-2.	Requester sets status of task to be either done or requested
-3.	 If set to requested, task is incomplete, task is moved back to the list so that new providers can complete it
-4.	If set to done, then task is complete
+##### Use Case 22: Upload a photo
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task requester  |
+| **Goal** |Attached a photo to a task  |
+| **Trigger** |Click on add a photo button  |
+| **PreCondition** |Requester has the photo to uploads |
+| **PostCondition**|Valid photos are uploaded successfully |
+| **Flow** |1.User tap adding-photo button<br>2.System opens album to choose photos<br>3.Requester choose photos to be uploaded<br>4.Requester click on finish<br>5.System uploads all chosen photos |
+| **Exceptions** |5.check for each photo that if it is larger than equal to 65536 bytes<br>5.1 if true then cancel upload current one<br>5.2 else upload it  | |
+| **Related Artifacts** |US09.01.01, US09.03.01 |
 
-Related artifacts: US07.01.01
+#### Geolocation
+##### Use Case 23: Set geolocation of task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Existing task, Task requester  |
+| **Goal** |Set geolocation to an existing task  |
+| **Trigger** |Clicks ‘Add Geolocation’ button  |
+| **PreCondition** |Must have pre-existing task <br>internet?* |
+| **PostCondition**|Geolocation is assigned to selected task |
+| **Flow** |1.	Requester clicks on ‘Add Geolocation’ to a new task<br>2.	App opens new window that allows user to add new location<br>3.	Requester enters desired location to task and accepts the location<br>4.	App saves the location, both locally and on the elasticsearch server  |
+| **Exceptions** |4: User has no internet connection<br>4.1 Saves changes locally<br>4.2 Syncs with server once internet connection has been regained  | |
+| **Related Artifacts** |US10.01.01 |
 
-Use case name: offline behavior
-Actors: Any user
-Goal: add or edit tasks while off the network, and have changes synchronized once the Internet is good
-Triggers: add or edit tasks
-Preconditions: 
--	lose internet, 
--	the user needs to add or edit the tasks
-Postconditions:
--	the local database/file is renewed
--	when the app is online, the elastic-search database will be renewed based on the local record
-Basic flow:
--	App loses the internet
--	User add or edit tasks
--	App stores the record into local database
--	When the internet is back, the elastic-search database will be renewed
+##### Use Case 24: View geolocation of a task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task provider  |
+| **Goal** |Find a task on map  |
+| **Trigger** |Clicks ‘Geolocation’ button  |
+| **PreCondition** |1. Must be a registered user<br>2. Tasks must be registered or bidded<br>3. Task must have an assigned location<br>4. Internet connection <br> |
+| **PostCondition**|Provider is shown a map with locations of the task|
+| **Flow** |1.	Provider clicks on ‘Find tasks’ button<br>2.	App displays map with tickers and labels for the task  |
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required<br>4.2 Map is not shown <br> | |
+| **Related Artifacts** |US10.02.01 |
 
-Related artifacts: US08.01.01
+##### Use Case 25: Display tasks of all geolocation within 5km of current position on map
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Existing task, Task provider  |
+| **Goal** |Find all tasks on a map  |
+| **Trigger** |Clicks ‘Find Tasks’ button  |
+| **PreCondition** |1. Must be a registered user<br>2. Tasks must be registered or bidded<br>3. Task must have an assigned location<br>4. Internet connection <br> |
+| **PostCondition**|Provider is shown a map with locations of all tasks within 5km |
+| **Flow** |1.	Provider clicks on ‘Find tasks’ button<br>2.	App displays map with tickers and labels for each close task  |
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required<br>4.2 Map is not shown <br> | |
+| **Related Artifacts** |US10.03.01 |
 
+##### Use Case 26: Mark a task as important with a star
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |User  |
+| **Goal** |Add a task to important list  |
+| **Trigger** |Clicks 'Star' button  |
+| **PreCondition** |1. Must be a registered user <br>2. Task must exist |
+| **PostCondition**|The task is added to important list |
+| **Flow** |1.	Provider clicks on ‘Star’ button<br>2.	App displays pop-up window to choose important level(1-5)  |
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required<br>4.2 Map is not shown  | |
+| **Related Artifacts** |Wow |
 
-Photographs
-Use case name: View a photo
-Actors:
--	Task provider
--	Task requester
-Goal: View full image of a attached photo	
-Triggers:
--	Click on a photo
-Preconditions: 
--	A task view is opened
-Postconditions:
--	A full image is displayed in a new page
-Basic flow:
-1.User tap a photo
-2.System opens the photo in a new page
-Exceptions: NONE
-
-Related artifacts: US09.02.01
-
-Use case name: Upload a photo
-
-Actors:
--	Task requester
-Goal: Attached a photo to a task	
-Triggers:
--	Click on add a photo button
-Preconditions: 
--	Requester has the photo to uploads
-Postconditions:
--	Valid photos are uploaded successfully
-Basic flow:
-1.User tap adding-photo button
-2.System opens album to choose photos
-3.Requester choose photos to be uploaded
-4.Requester click on finish
-5.System uploads all chosen photos
-Exceptions: 
-	5.check for each photo that if it is larger than equal to 65536 bytes
-	5.1 if true then cancel upload current one
-	5.2 else upload it
-
-Related artifacts: US09.01.01, US09.03.01
-
-
-Geolocation
-4. 
-Use case name: Set geolocation of task
-Actors:
--	Existing task
--	Task requester
-Goal: Set geolocation to an existing task
-Triggers:
--	Clicks ‘Add Geolocation’ button
-Preconditions: 
--	Must have pre-existing task
--	internet?*
-Postconditions:
--	Geolocation is assigned to selected task
-Basic flow:
-1.	Requester clicks on ‘Add Geolocation’ to a new task
-2.	App opens new window that allows user to add new location
-3.	Requester enters desired location to task and accepts the location
-4.	App saves the location, both locally and on the elasticsearch server
-Exception:
-	Exception 4: User has no internet connection
-		4.1 Saves changes locally
-		4.2 Syncs with server once internet connection has been regained
-
-Related artifacts: US10.01.01
-
-4. 
-Use case name: View geolocation of a task
-Actors:
--	Task provider
-Goal: Find a task on map
-Triggers:
--	Clicks ‘Geolocation’ button
-Preconditions: 
--	Must be a registered user
--	Tasks must be registered or bidded
--	Task must have an assigned location
--	Internet connection
-Postconditions:
--	Provider is shown a map with locations of the task
-Basic flow:
-1.	Provider clicks on ‘Find tasks’ button
-2.	App displays map with tickers and labels for the task
-Exception:
-	Exception 4: User has no internet connection
-		4.1 App displays error messag3e saying that connection is required
-		4.2 Map is not shown
-
-Related artifacts: US10.02.01
-
-4. 
-Use case name: Display tasks of all geolocation within 5km of current position on map
-Actors:
--	Existing task
--	Task provider
-Goal: Find all tasks on a map
-Triggers:
--	Clicks ‘Find Tasks’ button
-Preconditions: 
--	Must be a registered user
--	Tasks must be registered or bidded
--	Task must have an assigned location
--	Internet connection
-Postconditions:
--	Provider is shown a map with locations of all tasks within 5km
-Basic flow:
-1.	Provider clicks on ‘Find tasks’ button
-2.	App displays map with tickers and labels for each close task
-Exception:
-	Exception 4: User has no internet connection
-		4.1 App displays error messag3e saying that connection is required
-		4.2 Map is not shown
-
-Related artifacts: US10.03.01
-4. 
-Use case name: Mark a task as important with a star
-Actors:
--	User
-Goal: Add a task to important list
-Triggers:
--	Clicks 'Star' button
-Preconditions: 
--	Must be a registered user
--       Task must exist
-Postconditions:
--	The task is added to important list
-Basic flow:
-1.	Provider clicks on ‘Star’ button
-2.	App displays pop-up window to choose important level(1-5)
-Exception:
-	Exception 4: User has no internet connection
-		4.1 App displays error messag3e saying that connection is required
-		4.2 Map is not shown
-
-Related artifacts: Wow
-
-
+<!--- format
 ##### Use Case 4:
 |  Category | Description | 
 |---|---| 
@@ -445,3 +320,4 @@ Related artifacts: Wow
 | **Flow** | <br> |
 | **Exceptions** | <br> | |
 | **Related Artifacts** | |
+--->
