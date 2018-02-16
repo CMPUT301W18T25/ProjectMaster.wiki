@@ -2,9 +2,9 @@
 
 **Requester** refers to a user who posts a task to be completed by the provider and accepts service from providers who bid on the requesters task. 
 
-**Provider** refers to a user who bids on tasks posted by the requester. If their bid is accepted, the provider is required to complete that task at the discretion of the requester
+**Provider** refers to a user who bids on tasks posted by the requester. If their bid is accepted, the provider is required to complete that task at the discretion of the requester.
 
-**User** is anyone who is currently using the app. The user can be a requester and/or a provider
+**User** is anyone who is currently using the app. The user can be a requester and/or a provider.
 
 **Task** is a service established by the requester that is fulfilled by the provider. The requester a description and any further details, and the provider completes this task in accordance with these details once his/her bid has been accepted for this task by the requester. 
 
