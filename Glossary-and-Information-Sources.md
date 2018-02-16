@@ -8,7 +8,7 @@
 
 # License
 
-Copyright 2015 Adriano Marini, Carson Mclean, Conner Dunn, Daniel Haberstock, Gary Bulllock
+Copyright 2015 Dong Wang, Julian Stys, Ma Yue, Ma Yingnan, Yang Xingyuan, Zhang Yuqi
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
