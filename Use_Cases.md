@@ -34,48 +34,31 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 | **Exceptions** |1. Requester has no internet connection<br>1.1 Displays list of local tasks<br>1.2 Displays warning message, saying that no connection is present| |
 | **Related Artifacts** |US01.02.01|
 
-
+##### Use Case 2: Edit a task *added photo and location
+|  Category | Description |   
+|---|---|  
+| **Participating Actors** | Task requester,Pre-existing task|
+| **Goal** |Edit an existing task|
+| **Trigger** |Requester clicks an existing task|
+| **PreCondition** |Need an existing task<br>Task requester has signed in<br>Task status is not done and accepted <br>Requester clicks on task|
+| **PostCondition**| 1.Task is edited<br>2. Local task list is changed to display updated task<br>3.Task on elasticsearch database is updated |
+| **Flow** |1.	Requester clicks on existing task<br>2.	App shows details for that task<br>3.	Requester clicks on ‘Edit Task’ button<br>4.	Requester inputs changes he wants for task<br>5.	Requester can optionally add/edit list of photos under 65536 bytes<br>6.	Requester can optionally add/edit geolocation of location of task<br>7.	User accepts task changes<br>8.	App checks for errors in user input<br>9.	Task is updated<br>10.	Local task list is updated to show newly edited task<br>11.Elastic-search database is updated to include edited task when Internet is available|
+| **Exceptions** |5.1User enters incorrect input<br>5.2 App shows message warning the user of the error<br>5.2 App goes back to step 4 of basic flow<br>Exception: User cancels edit request<br>App goes back to home screen<br>Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)<br>9.1 Local task list is updated<br>9.2 Once user regains internet connection, elastic-search database is synced with local list| |
+| **Related Artifacts** |US01.03.01|
 ## <3>
 ### Use case name: 
-Edit a task *added photo and location
 ### Actors:
-*Task requester
-*Pre-existing task
+
 ### Goal: 
-Edit an existing task
 ### Triggers:
-Requester clicks an existing task
 ### Preconditions: 
-* Need an existing task
-* Task requester has signed in * 
-* Task status is not done and accepted *
-* Requester clicks on task
+
 ### Postconditions:
-* Task is edited
-* Local task list is changed to display updated task
-* Task on elasticsearch database is updated
+
 ### Basic flow:
-1.	Requester clicks on existing task
-2.	App shows details for that task
-3.	Requester clicks on ‘Edit Task’ button
-4.	Requester inputs changes he wants for task
-5.	Requester can optionally add/edit list of photos under 65536 bytes
-6.	Requester can optionally add/edit geolocation of location of task
-7.	User accepts task changes
-8.	App checks for errors in user input
-9.	Task is updated
-10.	Local task list is updated to show newly edited task
-11.	Elastic-search database is updated to include edited task when Internet is available
+
 ### Exception:
-	Some unexpected actions?*
-*Exception 5: User enters incorrect input
-*5.1 App shows message warning the user of the error
-*5.2 App goes back to step 4 of basic flow
-*Exception: User cancels edit request
-*App goes back to home screen
-*Exception 9: Tasks can’t be saved online (user doesn’t have internet connection)
-*9.1 Local task list is updated
-*9.2 Once user regains internet connection, elastic-search database is synced with local list
+
 ### Related artifacts: US01.03.01
 
 ## <4>
