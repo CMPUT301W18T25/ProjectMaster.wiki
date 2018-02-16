@@ -1,3 +1,4 @@
+/***************************************/
 # Project2
 * create test cases
 * create storyboard
@@ -7,6 +8,11 @@
 * UI of requester
 * elasticsearch database of requester
 * local database
+/***************************************/
+Project 2 & 3 should not be included
+What we need is TO DO LIST of Project 4 & 5
+"need to be done for project part 4, and what will be deferred until later for project part 5"
+/***************************************/
 # Project4
 * connect to server
 * UI of provider
