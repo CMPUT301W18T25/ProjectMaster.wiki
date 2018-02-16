@@ -1,4 +1,6 @@
 Welcome to the ProjectMaster wiki!
+# Reference Documentation
+
 # Project part 2
 * [Use Cases](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Use_Cases)
 * [User Interface and Storyboard](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Storyboard)
