@@ -1,16 +1,3 @@
-Questions: 
-1.	Home page? (current design is fine) 
-2.	Can requester edit accepted/bidded task? 
-task can be edited and deleted before assignment. also deletion is possible after finished. But when the state is "assigned" then there should be no option to delete it.
-3.	What is the status requirement of edit and delete? (see q2)
-4.	Is it possible to delete offline? (same as q2)
-5.	The bid price base on what?  (could be any price)
-6.	Modify my bidding price?	(before assignment)
-7.	Log in and password sign up? (asked)
-8.	Is a user name unique locally or on database? (on-line database)
-9.	US 05.02.01 what kind of result de we need? Tasks that I  have bidded on? Or requested or bidded that is gotten from search? What is the requested tasks here?
-(TA’s responce ”I think the list of bidded tasks, but I am not sure, You can get clarification from the professor.
-The requirements can be changed slightly in the upcoming weeks and you can get clarification from eclass. Your design is not final. You will update and modify in the upcoming weeks according to my feedback.”)
 ##### Use Case 1:  Post a new task,*added photo and location
 |  Category | Description |   
 |---|---|  
@@ -69,8 +56,92 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 | **Flow** |1.	User clicks on a task <br>2.	Details for the task are shown in a different view|
 | **Related Artifacts** |US02.01.01 |
 
+#### Users Profile
+##### Use Case 6: Making user profile
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Any user  |
+| **Goal** |Creates a new profile for a user  |
+| **Trigger** |User clicks on create new profile  |
+| **PreCondition** |User must be on app |
+| **PostCondition**|1. New profile is created for user <br>2. Data of that profile is saved to file |
+| **Flow** |1.	User clicks on ‘Create new profile’ <br>2.	App displays new view, containing input request for username, contact info<br>3.	User accepts new info<br>4.	Profile info is saved to file<br>5.	New profile for user is created<br>6.	Elastic-search database if edited to include new profile |
+| **Exceptions** |3: Username is not unique, or username and/or contact info are not entered<br>3.1 App shows error message<br>3.2 User is prompted to re-enter correct information| |
+| **Related Artifacts** |US03.01.01 |
 
-##### Use Case 4:
+##### Use Case 7: Editing contact information from profile
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Any user |
+| **Goal** |Edit contact information of current user  |
+| **Trigger** |User clicks on edit profile  |
+| **PreCondition** |User must have an existing profile |
+| **PostCondition**|1. Contact information from profile is edited <br>2. New data of that profile is saved to file |
+| **Flow** |1.	User clicks on Edit profile’<br>2.	App displays new view, containing input request for changing profile info<br>3.	User enters new profile info<br>4.	User accepts changes<br>5.	Data is saved to file<br>6.	New profile for user is created<br>7.	Profile on elasticsearch database is edited accordingly|
+| **Exceptions** | <br> |3: Username is not unique, or username and/or contact info are not entered<br>3.1 App shows error message<br>3.2 User is prompted to re-enter correct information |
+| **Related Artifacts** |US03.02.01 |
+
+##### Use Case 8: Accessing another user profile
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Any user  |
+| **Goal** |Access the information of another user profile  |
+| **Trigger** |User clicks on an another user’s profile  |
+| **PreCondition** |User knows where an another user’s profile is |
+| **PostCondition**|User can view the information of desired profile |
+| **Flow** |1.	User clicks on another user profile <br>2.	App displays info for that profile in a new view |
+| **Related Artifacts** |US03.03.01 |
+
+#### Searching
+##### Use Case 9:
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task provider  |
+| **Goal** |Find all tasks with keywords entered by task provider  |
+| **Trigger** |Task provider enters keywords for tasks he wants to find, then searches for these tasks  |
+| **PreCondition** |User must be task provider |
+| **PostCondition**|Task provider is shown a list of all tasks that relate to the keyword that he specified with status requested or bidded<br>Task list show each task with task requester username, title, status, and lowest bid<br>List is given by a series of words, separated by a space |
+| **Flow** |1.	Task provider enters the search for tasks menu<br>2.	Provider enters a list of keywords<br>3.	Provider presses ‘Search’<br>4.	List of tasks that relate to the list of keywords is shown to the provider<br>5.	App allows provider to click on tasks in this list, so that he can further bid on them |
+| **Exceptions** |3: Provider enters an empty list of keywords<br>3.1 App causes search button to be greyed out until user enters 1 or more keywords| |
+| **Related Artifacts** |US04.01.01, US04.02.01 |
+
+#### Task Bidding
+##### Use Case 10: Make a bid
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task provider  |
+| **Goal** |Provider bids on a task provided by a requester  |
+| **Trigger** |Send the bid price to the requester  |
+| **PreCondition** |The provider is registered in the app and logged in<br>Task provider must be connected to the internet |
+| **PostCondition**|Elastic-search database is updated <br>Task requester is notified of the new bid |
+| **Flow** |1.	The task provider clicks on the task that he wishes to bid on<br>2.	App displays details for that app, as well as a prompt asking for a bid price<br>3.	Provider enters bid price<br>4.	Provider selects ‘Bid on task’<br>5.	Task requester is notified on the new bid<br>6.	Elastic-search database is updated to display new bid amount|
+| **Exceptions** |	Exception 4: Provider enters incorrect bid price format<br>4.1 App will display error message<br>4.2 App goes back to step 2<br>6: Task was assigned while provider was bidding on it<br>6.1 App displays error message to provider, saying that the task is already assigned<br>6.2 App goes back to the search result list | |
+| **Related Artifacts** |US05.01.01 |	
+	
+
+##### Use Case 11: View the result of bidding
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task provider, At least 1 task must be present  |
+| **Goal** |Show list of tasks that provider has bidden on  |
+| **Trigger** |Clicks on button to view list of bidding tasks  |
+| **PreCondition** |1.The provider is registered in the app and logged in.<br>2. Task must be bidded on by provider<br>3. Task status must be either assigned or bidded  |
+| **PostCondition**|1.	The driver sends a bid to the requester<br>2.	On the map/history list, the task renews the status to ‘bidding’   |
+| **Flow** |1. Provider sees the requests nearby or the provider searches some specific task<br>2. Provider chooses a task<br>3. System provides information of the task and ask for bidding price<br>4. Provider gives a bidding price and submits it.<br>5. System sends the bidding price to the requester and shows the lowest bidding price<br>6. Provider can change the bidding price based on other providers’ bidding price <br> |
+| **Related Artifacts** |US05.02.01 |
+
+##### Use Case 12: notified of a bid on the tasks
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Task requester  |
+| **Goal** |when there is a new bid on his tasks, he should see a notification  |
+| **Trigger** |It will show as an apprise automatically as long as the app is still working  |
+| **PreCondition** |1. The requester has some bidding tasks <br>2. Some task from the requester is bidded by a provider |
+| **PostCondition**|The requester can know that there is a new bid |
+| **Flow** |1.	The provider bid on the request’s task<br>2.	Elastic-search database is updated with the newest bid information<br>3.	The app rise the notification|
+| **Related Artifacts** |US05.03.01 |
+
+##### Use Case 13:
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |  |
@@ -81,180 +152,6 @@ The requirements can be changed slightly in the upcoming weeks and you can get c
 | **Flow** | <br> |
 | **Exceptions** | <br> | |
 | **Related Artifacts** | |
-
-Users Profile
-## 6. 
-### Use case name: Making user profile
-### Actors:
--	Any user
-### Goal: Creates a new profile for a user
-### Triggers:
--	User clicks on create new profile
-### Preconditions: 
--	User must be on app
-### Postconditions:
--	New profile is created for user
--	Data of that profile is saved to file 
-### Basic flow:
-1.	User clicks on ‘Create new profile’
-2.	App displays new view, containing input request for username, contact info
-3.	User accepts new info
-4.	Profile info is saved to file
-5.	New profile for user is created
-6.	Elastic-search database if edited to include new profile
-### Exceptions:
-	*Exception *3: Username is not unique, or username and/or contact info are not entered
-		*3.1 App shows error message
-		*3.2 User is prompted to re-enter correct information
-
-Related artifacts: US03.01.01
-
-7. 
-Use case name: Editing contact information from profile
-Actors:
--	Any user
-Goal: Edit contact information of current user
-Triggers:
--	User clicks on edit profile
-Preconditions: 
--	User must have an existing profile
-Postconditions:
--	Contact information from profile is edited
--	New data of that profile is saved to file 
-Basic flow:
-1.	User clicks on Edit profile’
-2.	App displays new view, containing input request for changing profile info
-3.	User enters new profile info
-4.	User accepts changes
-5.	Data is saved to file
-7.	New profile for user is created
-8.	Profile on elasticsearch database is edited accordingly
-Exceptions:
-	Exception 3: Username is not unique, or username and/or contact info are not entered
-		3.1 App shows error message
-		3.2 User is prompted to re-enter correct information
-
-Related artifacts: US03.02.01
-
-
-8. 
-Use case name: Accessing another user profile
-Actors:
--	Any user
-Goal: Access the information of another user profile
-Triggers:
--	User clicks on an another user’s profile
-Preconditions: 
--	User knows where an another user’s profile is
-Postconditions:
--	User can view the information of desired profile
-Basic flow:
-1.	User clicks on another user profile
-2.	App displays info for that profile in a new view
-
-Related artifacts: US03.03.01
-
-Searching
-9. 
-Actors:
--	Task provider
-Goal: Find all tasks with keywords entered by task provider
-Triggers:
--	Task provider enters keywords for tasks he wants to find, then searches for these tasks
-Preconditions: 
--	User must be task provider
-Postconditions:
--	Task provider is shown a list of all tasks that relate to the keyword that he specified with status requested or bidded
--	Task list show each task with task requester username, title, status, and lowest bid
--	List is given by a series of words, separated by a space
-Basic flow:
-1.	Task provider enters the search for tasks menu
-2.	Provider enters a list of keywords
-3.	Provider presses ‘Search’
-4.	List of tasks that relate to the list of keywords is shown to the provider
-5.	App allows provider to click on tasks in this list, so that he can further bid on them
-Exception:
-	Exception 3: Provider enters an empty list of keywords
-		3.1 App causes search button to be greyed out until user enters 1 or more keywords
-
-Related artifacts: US04.01.01, US04.02.01
-
-		
-Task Bidding
-Use case name: Make a bid
-Actors: 
--	Task provider
-Goal: Provider bids on a task provided by a requester
-Triggers: 
--	Send the bid price to the requester
-Preconditions: 
--	The provider is registered in the app and logged in
--	Task provider must be connected to the internet
-Postconditions:
--	Elastic-search database is updated
--	Task requester is notified of the new bid
-Basic flow:
-1.	The task provider clicks on the task that he wishes to bid on
-2.	App displays details for that app, as well as a prompt asking for a bid price
-3.	Provider enters bid price
-4.	Provider selects ‘Bid on task’
-5.	Task requester is notified on the new bid
-6.	Elastic-search database is updated to display new bid amount
-Exception:
-	Exception 4: Provider enters incorrect bid price format
-		4.1 App will display error message
-		4.2 App goes back to step 2
-	Exception 	6: Task was assigned while provider was bidding on it
-		6.1 App displays error message to provider, saying that the task is already assigned
-		6.2 App goes back to the search result list
-
-Related artifacts: US05.01.01
-
-
-
-Use case name : View the result of bidding
-Actors: 
--	Task provider
--	At least 1 task must be present
-Goal: Show list of tasks that provider has bidden on
-Triggers: Clicks on button to view list of bidding tasks
-Preconditions: 
-1.The provider is registered in the app and logged in.
-2. Task must be bidded on by provider
-3. Task status must be either assigned or bidded
-Postconditions:
-1.	The driver sends a bid to the requester
-2.	On the map/history list, the task renews the status to ‘bidding’ 
-Basic flow:
-	1. Provider sees the requests nearby or the provider searches some specific task
-	2. Provider chooses a task
-	3. System provides information of the task and ask for bidding price
-	4. Provider gives a bidding price and submits it.
-	5. System sends the bidding price to the requester and shows the lowest bidding price
-	6. Provider can change the bidding price based on other providers’ bidding price
-Exception:
-
-Related artifacts: US05.02.01
-
-
-Use case name: notified of a bid on the tasks
-Actors:
--	Task requester
-Goal: when there is a new bid on his tasks, he should see a notification
-Triggers:
--	It will show as an apprise automatically as long as the app is still working
-Preconditions: 
--	The requester has some bidding tasks
--	Some task from the requester is bidded by a provider
-Postconditions:
--	The requester can know that there is a new bid
-Basic flow:
-1.	The provider bid on the request’s task
-2.	Elastic-search database is updated with the newest bid information
-3.	The app rise the notification
-
-Related artifacts: US05.03.01
-
 
 Use case name: View my bidded tasks
 Actors: 
