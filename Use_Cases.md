@@ -11,69 +11,29 @@ task can be edited and deleted before assignment. also deletion is possible afte
 9.	US 05.02.01 what kind of result de we need? Tasks that I  have bidded on? Or requested or bidded that is gotten from search? What is the requested tasks here?
 (TA’s responce ”I think the list of bidded tasks, but I am not sure, You can get clarification from the professor.
 The requirements can be changed slightly in the upcoming weeks and you can get clarification from eclass. Your design is not final. You will update and modify in the upcoming weeks according to my feedback.”)
+##### Use Case 1:  Post a new task,*added photo and location
+|  Category | Description |   
+|---|---|  
+| **Participating Actors** | Task requester|
+| **Goal** | Add task to requester task list  |
+| **Trigger** | Requester clicks button to add new task|
+| **PreCondition** | Task requester has app; Task requester has signed in;Needs to specify title and brief description of task; base price|
+| **PostCondition**| 1. Task is added to existing task list <br>2.Task status is changed to requested |
+| **Flow** |1.	Requester clicks button to add new task<br>2.App prompts user for information about task (title, description)<br>3.Requester enters the desired information<br>4.Requester can optionally add list of photos under 65536 bytes<br>5.Requester can optionally add geolocation of location of task<br>6.Requester clicks finish button<br>7.App checks information<br>8.Local task list for requester is updated<br>9.Elasticsearch database is updated to include new task|
+| **Exceptions** | Exception 3: User enters incorrect input<br>3.1 App shows message warning the user of the error<br>3.2 App goes back to step 2 of basic flow| |
+| **Related Artifacts** |US01.01.01|
+##### Use Case 2:  View the list of requesters’ tasks
+|  Category | Description |   
+|---|---|  
+| **Participating Actors** | Task requester|
+| **Goal** | Show list of tasks that requester has requested|
+| **Trigger** |Clicks on button to view list of my tasks|
+| **PreCondition** | 1.The requester is registered in the app and logged in.<br>2. Tasks must belong to requester<br>3. Requester must have requested at least 1 task|
+| **PostCondition**| 1.The requester views all his requested tasks<br>2.Tasks are viewable |
+| **Flow** |1. Requester clicks on ‘View my tasks’<br>2. App displays list of tasks that belong to the requester|
+| **Exceptions** |1. Requester has no internet connection<br>1.1 Displays list of local tasks<br>1.2 Displays warning message, saying that no connection is present| |
+| **Related Artifacts** |US01.02.01|
 
-
-## <1>
-###  Use case name: 
-Post a new task,*added photo and location
-###  Actors:
-Task requester
-### Goal: 
-Add task to requester task list
-### Triggers:
-Requester clicks button to add new task
-### Preconditions: 
-
-*	Task requester has app
-*	Task requester has signed in * 
-*	Needs to specify title and brief description of task
-*	base price
-*	location*?
-### Postconditions:
--	Task is added to existing task list
--	Task status is changed to requested
-### Basic flow:
-1.	Requester clicks button to add new task
-2.	App prompts user for information about task (title, description)
-3.	Requester enters the desired information
-4.	Requester can optionally add list of photos under 65536 bytes
-5.	Requester can optionally add geolocation of location of task
-6.	Requester clicks finish button
-7.	App checks information
-8.	Local task list for requester is updated
-9.	Elastic-search database is updated to include new task
-### Exception:
-* Exception 3: User enters incorrect input
-*3.1 App shows message warning the user of the error
-*3.2 App goes back to step 2 of basic flow
-### Related artifacts: 
-US01.01.01
-
-## <2> 
-### Use case name : 
-View the list of requesters’ tasks
-### Actors: 
-Task requester
-### Goal: 
-Show list of tasks that requester has requested
-### Triggers: 
-Clicks on button to view list of my tasks
-### Preconditions: 
-1.The requester is registered in the app and logged in.
-2. Tasks must belong to requester
-3. Requester must have requested at least 1 task
-### Postconditions:
-1.The requester views all his requested tasks
-2.Tasks are viewable
-### Basic flow:
-	1. Requester clicks on ‘View my tasks’
-	2. App displays list of tasks that belong to the requester
-### Exception:
-*Exception 1: Requester has no internet connection
-*1.1 Displays list of local tasks
-*1.2 Displays warning message, saying that no connection is present
-### Related artifacts: 
-US01.01.02.01
 
 ## <3>
 ### Use case name: 
