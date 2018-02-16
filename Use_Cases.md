@@ -648,3 +648,24 @@ Exception:
 		4.2 Map is not shown
 
 Related artifacts: US10.03.01
+4. 
+Use case name: Mark a task as important with a star
+Actors:
+-	User
+Goal: Add a task to important list
+Triggers:
+-	Clicks 'Star' button
+Preconditions: 
+-	Must be a registered user
+-       Task must exist
+Postconditions:
+-	The task is added to important list
+Basic flow:
+1.	Provider clicks on ‘Star’ button
+2.	App displays pop-up window to choose important level(1-5)
+Exception:
+	Exception 4: User has no internet connection
+		4.1 App displays error messag3e saying that connection is required
+		4.2 Map is not shown
+
+Related artifacts: Wow
