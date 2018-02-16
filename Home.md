@@ -1,4 +1,13 @@
 Welcome to the ProjectMaster wiki!
+
+This team consists of:
+* Dong Wang (wdong2)
+* Julian Stys (jstys)
+* Ma Yue (ym5)
+* Ma Yingnan (ma4)
+* Yang Xingyuan (xy3)
+* Zhang Yuqi (yuqi8)
+
 # Reference Documentation
 [User Stories](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/User_Stories)
 # Project part 2
