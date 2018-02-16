@@ -123,7 +123,7 @@
 |---|---| 
 | **Participating Actors** |Task provider |
 | **Goal** |Show list of tasks that provider has bidden on  |
-| **Trigger** |Clicks on button to view list of bidding tasks  |
+| **Trigger** |Clicks on button to view list of bidded tasks  |
 | **PreCondition** |1.The provider is registered in the app and logged in.<br>2. Task must be bidded on by provider<br>3. Task status must be either assigned or bidded  |
 | **PostCondition**|1.The provider view all the bidded tasks |
 | **Flow** |1. Provider clicks on the 'view history' button<br>3. System provides information of all the bidded tasks, and each one has its task requester username, title, status, lowest bid so far, and my bid |
