@@ -158,24 +158,25 @@ US01.04.01
 
 
 
-5. 
-Use case name: View details of an existing task
-Actors:
+## <5>
+### Use case name: View details of an existing task
+### Actors:
 -	Existing task
 -	Task requester or task provider
-Goal: View the details of a pre-existing task
-Triggers:
+### Goal: View the details of a pre-existing task
+### Triggers:
 -	User clicks on an existing task to view that task’s details
-Preconditions: 
+### Preconditions: 
 -	There is at least one task in task list
-Postconditions:
+### Postconditions:
 -	User can see the details of a given task
 -	Edit and delete button are shown
-Basic flow:
+### Basic flow:
 1.	User clicks on a task
 2.	Details for the task are shown in a different view
 
-Related artifacts: US02.01.01
+### Related artifacts: 
+US02.01.01
 
 
 Users Profile
