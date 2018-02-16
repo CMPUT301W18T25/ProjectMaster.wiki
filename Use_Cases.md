@@ -1,5 +1,5 @@
 Questions: 
-1.	Home page? (current design is fine)
+1.	Home page? (current design is fine) - julian
 2.	Can requester edit accepted/bidded task? 
 task can be edited and deleted before assignment. also deletion is possible after finished. But when the state is "assigned" then there should be no option to delete it.
 3.	What is the status requirement of edit and delete? (see q2)
