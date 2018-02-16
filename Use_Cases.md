@@ -124,19 +124,19 @@ Requester clicks an existing task
 *	Task requester
 *	Pre-existing task
 *	Assume some status?*
-###Goal: Delete an existing task
-###Triggers:
+### Goal: Delete an existing task
+### Triggers:
 Requester clicks an existing task
-###Preconditions: 
+### Preconditions: 
 *	Need an existing task
 *	Task requester has signed in * 
 *	Task status is NOT accepted *
 *	Requester clicks on task
-###Postconditions:
+### Postconditions:
 *	Task is delete
 *	Task list is changed to display updated task
 *	Task on elastic-search database if deleted
-###Basic flow:
+### Basic flow:
 1.	Requester clicks on existing task
 2.	App shows details for that task
 3.	Requester clicks on Delete Task’ button
@@ -145,7 +145,7 @@ Requester clicks an existing task
 6.	Task is deleted
 7.	Local task list is updated to delete task
 8.	Elastic-search database is updated
-###Exception:
+### Exception:
 	*Some unexpected actions?*
 *Exception 5: User clicks ‘no’ when asked if they want to delete task
      *5.1 Task is not deleted
@@ -153,7 +153,7 @@ Requester clicks an existing task
 *Exception 6: Elastic-search database can’t be updated to delete task (user doesn’t have Internet connection)
 	   *6.1 Local task list is updated to remove task
            *6.2 Once user regains internet connection, elastic-search database is synced with local list
-###Related artifacts: 
+### Related artifacts: 
 US01.04.01
 
 
