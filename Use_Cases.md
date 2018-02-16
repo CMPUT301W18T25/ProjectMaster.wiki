@@ -13,7 +13,7 @@ task can be edited and deleted before assignment. also deletion is possible afte
 The requirements can be changed slightly in the upcoming weeks and you can get clarification from eclass. Your design is not final. You will update and modify in the upcoming weeks according to my feedback.”)
 
 
-1. 
+## <1>
 ###  Use case name: 
 Post a new task,*added photo and location
 ###  Actors:
@@ -49,7 +49,7 @@ Postconditions:
 ### Related artifacts: 
 US01.01.01
 
-1.5 
+## <2> 
 ### Use case name : 
 View the list of requesters’ tasks
 ### Actors: 
@@ -75,7 +75,7 @@ Clicks on button to view list of my tasks
 ### Related artifacts: 
 US01.01.02.01
 
-2. 
+## <3>
 ### Use case name: 
 Edit a task *added photo and location
 ### Actors:
@@ -118,25 +118,25 @@ Requester clicks an existing task
 *9.2 Once user regains internet connection, elastic-search database is synced with local list
 ### Related artifacts: US01.03.01
 
-3. 
-Use case name: Delete a task
-Actors:
--	Task requester
--	Pre-existing task
--	Assume some status?*
-Goal: Delete an existing task
-Triggers:
--	Requester clicks an existing task
-Preconditions: 
--	Need an existing task
--	Task requester has signed in * 
--	Task status is NOT accepted *
--	Requester clicks on task
-Postconditions:
--	Task is delete
--	Task list is changed to display updated task
--	Task on elastic-search database if deleted
-Basic flow:
+## <4>
+### Use case name: Delete a task
+### Actors:
+*	Task requester
+*	Pre-existing task
+*	Assume some status?*
+###Goal: Delete an existing task
+###Triggers:
+Requester clicks an existing task
+###Preconditions: 
+*	Need an existing task
+*	Task requester has signed in * 
+*	Task status is NOT accepted *
+*	Requester clicks on task
+###Postconditions:
+*	Task is delete
+*	Task list is changed to display updated task
+*	Task on elastic-search database if deleted
+###Basic flow:
 1.	Requester clicks on existing task
 2.	App shows details for that task
 3.	Requester clicks on Delete Task’ button
@@ -145,18 +145,16 @@ Basic flow:
 6.	Task is deleted
 7.	Local task list is updated to delete task
 8.	Elastic-search database is updated
-Exception:
-	Some unexpected actions?*
-Exception 5: User clicks ‘no’ when asked if they want to delete task
-     5.1 Task is not deleted
-     5.2 App goes back to home screen
-Exception 6: Elastic-search database can’t be updated to delete task (user doesn’t have       
-  	         Internet connection)
-	     6.1 Local task list is updated to remove task
-                 6.2 Once user regains internet connection, elastic-search database is synced
-                       with local list
-
-Related artifacts: US01.04.01
+###Exception:
+	*Some unexpected actions?*
+*Exception 5: User clicks ‘no’ when asked if they want to delete task
+     *5.1 Task is not deleted
+     *5.2 App goes back to home screen
+*Exception 6: Elastic-search database can’t be updated to delete task (user doesn’t have Internet connection)
+	   *6.1 Local task list is updated to remove task
+           *6.2 Once user regains internet connection, elastic-search database is synced with local list
+###Related artifacts: 
+US01.04.01
 
 
 
