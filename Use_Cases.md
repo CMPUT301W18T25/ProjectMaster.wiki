@@ -29,7 +29,7 @@ Requester clicks button to add new task
 *	Needs to specify title and brief description of task
 *	base price
 *	location*?
-Postconditions:
+### Postconditions:
 -	Task is added to existing task list
 -	Task status is changed to requested
 ### Basic flow:
@@ -180,29 +180,29 @@ US02.01.01
 
 
 Users Profile
-6. 
-Use case name: Making user profile
-Actors:
+## 6. 
+### Use case name: Making user profile
+### Actors:
 -	Any user
-Goal: Creates a new profile for a user
-Triggers:
+### Goal: Creates a new profile for a user
+### Triggers:
 -	User clicks on create new profile
-Preconditions: 
+### Preconditions: 
 -	User must be on app
-Postconditions:
+### Postconditions:
 -	New profile is created for user
 -	Data of that profile is saved to file 
-Basic flow:
+### Basic flow:
 1.	User clicks on ‘Create new profile’
 2.	App displays new view, containing input request for username, contact info
 3.	User accepts new info
 4.	Profile info is saved to file
 5.	New profile for user is created
 6.	Elastic-search database if edited to include new profile
-Exceptions:
-	Exception 3: Username is not unique, or username and/or contact info are not entered
-		3.1 App shows error message
-		3.2 User is prompted to re-enter correct information
+### Exceptions:
+	*Exception *3: Username is not unique, or username and/or contact info are not entered
+		*3.1 App shows error message
+		*3.2 User is prompted to re-enter correct information
 
 Related artifacts: US03.01.01
 
