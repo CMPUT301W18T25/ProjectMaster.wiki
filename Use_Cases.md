@@ -3,10 +3,10 @@
 |---|---|  
 | **Participating Actors** | Task requester|
 | **Goal** | Add task to requester task list  |
-| **Trigger** | Requester clicks button to add new task|
+| **Trigger** | Requester clicks "Post New Task" button to add new task|
 | **PreCondition** | Task requester has app; Task requester has signed in;Needs to specify title and brief description of task; base price|
 | **PostCondition**| 1. Task is added to existing task list <br>2.Task status is changed to requested |
-| **Flow** |1.	Requester clicks button to add new task<br>2.App prompts user for information about task (title, description)<br>3.Requester enters the desired task title and descriptions<br>4.Requester can optionally add list of photos under 65536 bytes<br>5.Requester can optionally add geolocation of location of task<br>6.Requester clicks finish button<br>7.App checks information<br>8.Local task list for requester is updated<br>9.Elasticsearch database is updated to include new task|
+| **Flow** |1.	Requester clicks "Post New Task" button to add new task<br>2.App prompts user for information about task (title, description)<br>3.Requester enters the desired task title and descriptions<br>4.Requester can optionally add list of photos under 65536 bytes<br>5.Requester can optionally add geolocation of location of task<br>6.Requester clicks submit button<br>7.App checks information<br>8.Local task list for requester is updated<br>9.Elasticsearch database is updated to include new task|
 | **Exceptions** | Exception 3: User enters incorrect input<br>3.1 App shows message warning the user of the error<br>3.2 App goes back to step 2 of basic flow<br>3.2 The task title exceeds 30 chars<br>3.3 descriptions exceeds 300 chars| |
 | **Related Artifacts** |US01.01.01, US01.01.02, US01.01.03|
 ##### Use Case 2:  View the list of requesters’ tasks
@@ -14,10 +14,10 @@
 |---|---|  
 | **Participating Actors** | Task requester|
 | **Goal** | Show list of tasks that requester has requested|
-| **Trigger** |Clicks on button to view list of my tasks|
+| **Trigger** |Clicks on "View/Edit" button to view list of my tasks|
 | **PreCondition** | 1.The requester is registered in the app and logged in.<br>2. Tasks must belong to requester<br>3. Requester must have requested at least 1 task|
 | **PostCondition**| 1.The requester views all his requested tasks<br>2.Tasks are viewable |
-| **Flow** |1. Requester clicks on ‘View my tasks’<br>2. App displays list of tasks that belong to the requester|
+| **Flow** |1. Requester clicks on ‘View/Edit’<br>2. App displays list of tasks that belong to the requester|
 | **Exceptions** |1. Requester has no internet connection<br>1.1 Displays list of local tasks<br>1.2 Displays warning message, saying that no connection is present| |
 | **Related Artifacts** |US01.02.01|
 
@@ -62,10 +62,10 @@
 |---|---| 
 | **Participating Actors** |User  |
 | **Goal** |Creates a new profile for a user  |
-| **Trigger** |User clicks on create new profile  |
+| **Trigger** |User clicks on "Sign Up"  |
 | **PreCondition** |User must be on app |
 | **PostCondition**|1. New profile is created for user <br>2. Data of that profile is saved to file |
-| **Flow** |1.	User clicks on ‘Create new profile’ <br>2.	App displays new view, containing input request for username, contact info<br>3.	User accepts new info<br>4.	Profile info is saved to file<br>5.	New profile for user is created<br>6.	Elastic-search database if edited to include new profile |
+| **Flow** |1.	User clicks on ‘Sign Up’ <br>2.	App displays new view, containing input request for username, contact info<br>3.	User accepts new info<br>4.	Profile info is saved to file<br>5.	New profile for user is created<br>6.	Elastic-search database if edited to include new profile |
 | **Exceptions** |3: Username is not unique, or username and/or contact info are not entered<br>3.1 App shows error message<br>3.2 User is prompted to re-enter correct information| |
 | **Related Artifacts** |US03.01.01 |
 
@@ -74,7 +74,7 @@
 |---|---| 
 | **Participating Actors** |User |
 | **Goal** |Edit contact information of current user  |
-| **Trigger** |User clicks on edit profile  |
+| **Trigger** |User clicks on "Edit Profile"  |
 | **PreCondition** |User must have an existing profile |
 | **PostCondition**|1. Contact information from profile is edited <br>2. New data of that profile is saved to file |
 | **Flow** |1.	User clicks on Edit profile’<br>2.	App displays new view, containing input request for changing profile info<br>3.	User enters new profile info<br>4.	User accepts changes<br>5.	Data is saved to file<br>6.	New profile for user is created<br>7.	Profile on elasticsearch database is edited accordingly|
@@ -86,10 +86,10 @@
 |---|---| 
 | **Participating Actors** |User  |
 | **Goal** |Access the information of another user profile  |
-| **Trigger** |User clicks on an another user’s profile  |
+| **Trigger** |User clicks on an another user’s name  |
 | **PreCondition** |User knows where an another user’s profile is |
 | **PostCondition**|User can view the information of desired profile |
-| **Flow** |1.	User clicks on another user profile <br>2.	App displays info for that profile in a new view |
+| **Flow** |1.	User clicks on another user's name <br>2.	App displays info for that profile in a new view |
 | **Related Artifacts** |US03.03.01 |
 
 ##### Use Case 9: Searching
