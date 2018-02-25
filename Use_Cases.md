@@ -67,7 +67,7 @@
 | **PostCondition**|1. New profile is created for user <br>2. Data of that profile is saved to file |
 | **Flow** |1.	User selects on ‘Sign Up’ <br>2.	App displays new view, containing input request for username, contact info<br>3.	User accepts new info<br>4.	Profile info is saved to file<br>5.	New profile for user is created<br>6.	Elastic-search database if edited to include new profile |
 | **Exceptions** |3: Username is not unique, or username and/or contact info are not entered<br>3.1 App shows error message<br>3.2 User is prompted to re-enter correct information| |
-| **Related Artifacts** |US03.01.01 |
+| **Related Artifacts** |US03.01.01, US03.01.02, US03.01.03 |
 
 ##### Use Case 7: Editing contact information from profile
 |  Category | Description | 
