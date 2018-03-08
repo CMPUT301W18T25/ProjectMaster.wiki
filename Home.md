@@ -18,3 +18,5 @@ This team consists of:
 
 # Project part 3
 * [UML](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/UML)
+# Project part 4
+* [GitHub Procedure] ()
