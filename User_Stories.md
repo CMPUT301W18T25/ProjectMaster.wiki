@@ -118,3 +118,5 @@ As a task provider, I want to see a map of all tasks (that have locations), with
 Non-trivial, visible requirement(s) of your choice that fit with the app, on approval from your TA. This should be decided for the initial use cases.
 
 An example could be a way to rate task providers and see their ratings. Another could be dealing with tasks (that have locations) from a map view.
+
+User need to set a password for login. If the password is not matched, login fail.User need to enter the password for login every time the user open the app. 
