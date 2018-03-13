@@ -1,2 +1,2 @@
 # Release Planning - Project Breakdown
-![](https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/Release_plan12.png)
+![](https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/Release_Plan12.png)
