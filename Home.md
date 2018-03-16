@@ -20,3 +20,4 @@ This team consists of:
 * [UML](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/UML)
 # Project part 4
 * [GitHub Procedure](https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/Contribution-Procedure.md)
+* [Google Play Setup](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Google_play_setup)
