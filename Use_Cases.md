@@ -299,12 +299,12 @@
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |User  |
-| **Goal** |Add a task to important list  |
-| **Trigger** |Selects 'Star' button  |
-| **PreCondition** |1. Must be a registered user <br>2. Task must exist |
-| **PostCondition**|The task is added to important list |
-| **Flow** |1.	Provider selects on ‘Star’ button<br>2.	App adds task to star list |
-| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required<br>4.2 Map is not shown  | |
+| **Goal** |Set password for an user account while signing up  |
+| **Trigger** |Press sign up button |
+| **PreCondition** |1. User must know password|
+| **PostCondition**|Password is added to new account |
+| **Flow** |1. User Press sign up button <br>2. User press finish button <br>3. System accept keywords|
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required| |
 | **Related Artifacts** |Wow |
 
 <!--- format
