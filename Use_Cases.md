@@ -295,7 +295,7 @@
 | **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required<br>4.2 Map is not shown <br> | |
 | **Related Artifacts** |US10.03.01 |
 
-##### Use Case 26: Mark a task as important with a star
+##### Use Case 26: Each user should have a password to log in and sign up
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |User  |
@@ -304,8 +304,44 @@
 | **PreCondition** |1. User must know password|
 | **PostCondition**|Password is added to new account |
 | **Flow** |1. User Press sign up button <br>2. User press finish button <br>3. System accept keywords|
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error message saying that connection is required| |
+| **Related Artifacts** |Wow1 |
+
+##### Use Case 27: The requester can provide an expected bid
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Requeser, Provider  |
+| **Goal** |The requester provides an expected bid and the providers can see it |
+| **Trigger** |Press post task button|
+| **PreCondition** |1. User should know his expected bid|
+| **PostCondition**|The expected bid has been set up and providers can see it in task details|
+| **Flow** |1. Requester fill the expected bid price <br>2. User press post task button<br>3. System accept task details including expected price|
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messages saying that connection is required| |
+| **Related Artifacts** |Wow2 |
+
+##### Use Case 28: The provider can see all requesting tasks on the map
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Provider  |
+| **Goal** |The Provider |
+| **Trigger** |Press Map View Button|
+| **PreCondition** |1. There are requesting tasks posted by requesters|
+| **PostCondition**|The locations of all requesting tasks can be shown on the map|
+| **Flow** |1. Provider press map view button <br>2.System display a map with dots of tasks <br>|
 | **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required| |
-| **Related Artifacts** |Wow |
+| **Related Artifacts** |Wow3 |
+
+##### Use Case 29: The provider can filter requesting tasks on the map by keyword
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Provider |
+| **Goal** |The Provider |
+| **Trigger** |Press Map View Button|
+| **PreCondition** |1. There are requesting tasks posted by requesters 2. The provider knows the key word 3. The provider is viewing the mapping view of all tasks|
+| **PostCondition**|Only the tasks containing the keyword remains on the map|
+| **Flow** |1. Provider enter the key word<br>2.System display only the tasks containing the key word on the map<br>|
+| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required| |
+| **Related Artifacts** |Wow4 |
 
 <!--- format
 ##### Use Case 4:
