@@ -319,19 +319,19 @@
 | **Exceptions** |4: User has no internet connection<br>4.1 App displays error messages saying that connection is required| |
 | **Related Artifacts** |Wow2 |
 
-##### Use Case 28: The provider can see all requesting tasks on the map
+##### Use Case 28: The provider can choose tasks from the map view and view details.
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |Provider  |
 | **Goal** |The Provider |
-| **Trigger** |Press Map View Button|
-| **PreCondition** |1. There are requesting tasks posted by requesters|
-| **PostCondition**|The locations of all requesting tasks can be shown on the map|
-| **Flow** |1. Provider press map view button <br>2.System display a map with dots of tasks <br>|
-| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required| |
+| **Trigger** |Click on a icon from the map view|
+| **PreCondition** |1. There are requesting or bidden tasks posted by requesters 2. The provider enter the map view|
+| **PostCondition**|1.The page of task details show|
+| **Flow** |1. Provider press an icon on the map <br>2.Program shows the task detail <br>|
+| **Exceptions** |4: User has no internet connection<br>| |
 | **Related Artifacts** |Wow3 |
 
-##### Use Case 29: The provider can filter requesting tasks on the map by keyword
+##### Use Case 29: After searching by keyword, the provider can view filtered tasks on the map
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |Provider |
@@ -339,9 +339,21 @@
 | **Trigger** |Press Map View Button|
 | **PreCondition** |1. There are requesting tasks posted by requesters 2. The provider knows the key word 3. The provider is viewing the mapping view of all tasks|
 | **PostCondition**|Only the tasks containing the keyword remains on the map|
-| **Flow** |1. Provider enter the key word<br>2.System display only the tasks containing the key word on the map<br>|
-| **Exceptions** |4: User has no internet connection<br>4.1 App displays error messag3e saying that connection is required| |
+| **Flow** |1. Provider enter the key word<br>2.System display only the tasks containing the key word on the map<br>3.Provider press view on map|
+| **Exceptions** |4: User has no internet connection<br>| |
 | **Related Artifacts** |Wow4 |
+
+##### Use Case 30: When taking a photo use camera, the photo can directly be added into the new task
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |Requester |
+| **Goal** |The Requester |
+| **Trigger** |Requester|
+| **PreCondition** |1. The requester has a new task to post<br> |
+| **PostCondition**|The photo taken by the camera is saved into task.|
+| **Flow** |1. The requester press 'Post New Task' button<br>2. The system displays the page to post new task<br>3.The requester press camera icon <br>4. The photo is directly added in the new task|
+| **Exceptions** |4: User has no internet connection<br>| |
+| **Related Artifacts** |Wow5 |
 
 <!--- format
 ##### Use Case 4:
