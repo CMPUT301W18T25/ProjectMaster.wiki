@@ -21,3 +21,6 @@ This team consists of:
 # Project part 4
 * [GitHub Procedure](https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/Contribution-Procedure.md)
 * [Google Play Setup](https://github.com/CMPUT301W18T25/ProjectMaster/wiki/Google_play_setup)
+
+# Project part 5
+* [Commercial Video](https://www.youtube.com/watch?v=_pmvUhQDCgc)
