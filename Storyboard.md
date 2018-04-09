@@ -3,4 +3,4 @@
 Open images in project for high quality version.
 
 ### [MockUp][[https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/mockup_v3.png]]
-### [StoryBoard][[https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/StoryBoard(version3).png]]
+### [StoryBoard][[https://github.com/CMPUT301W18T25/ProjectMaster/blob/master/graph/final_mockup.png]]
