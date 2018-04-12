@@ -331,18 +331,6 @@
 | **Exceptions** |4: User has no internet connection<br>| |
 | **Related Artifacts** |Wow3 |
 
-##### Use Case 29: After searching by keyword, the provider can view filtered tasks on the map
-|  Category | Description | 
-|---|---| 
-| **Participating Actors** |Provider |
-| **Goal** |The Provider |
-| **Trigger** |Press Map View Button|
-| **PreCondition** |1. There are requesting tasks posted by requesters 2. The provider knows the key word 3. The provider is viewing the mapping view of all tasks|
-| **PostCondition**|Only the tasks containing the keyword remains on the map|
-| **Flow** |1. Provider enter the key word<br>2.System display only the tasks containing the key word on the map<br>3.Provider press view on map|
-| **Exceptions** |4: User has no internet connection<br>| |
-| **Related Artifacts** |Wow4 |
-
 ##### Use Case 30: When taking a photo use camera, the photo can directly be added into the new task
 |  Category | Description | 
 |---|---| 
