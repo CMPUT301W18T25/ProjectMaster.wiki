@@ -341,7 +341,7 @@
 | **PostCondition**|1.The task location is shown on the map|
 | **Flow** |1. The user press 'view map' button <br>2.Program shows the map and an icon displaying the location of the task<br>|
 | **Exceptions** |4: User has no internet connection<br>| |
-| **Related Artifacts** |Wow3 |
+| **Related Artifacts** |Wow4 |
 
 ##### Use Case 30: When taking a photo use camera, the photo can directly be added into the new task
 |  Category | Description | 
