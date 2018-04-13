@@ -319,15 +319,27 @@
 | **Exceptions** |4: User has no internet connection<br>4.1 App displays error messages saying that connection is required| |
 | **Related Artifacts** |Wow2 |
 
-##### Use Case 28: The provider can choose tasks from the map view and view details.
+##### Use Case 28: The user can choose tasks from the map view and view details.
 |  Category | Description | 
 |---|---| 
-| **Participating Actors** |Provider  |
-| **Goal** |The Provider |
+| **Participating Actors** |User |
+| **Goal** |The user can press on an icon on the map and view the task details|
 | **Trigger** |Click on a icon from the map view|
-| **PreCondition** |1. There are requesting or bidden tasks posted by requesters 2. The provider enter the map view|
+| **PreCondition** |1. There are available tasks 2. The user enter the map view from the main page|
 | **PostCondition**|1.The page of task details show|
-| **Flow** |1. Provider press an icon on the map <br>2.Program shows the task detail <br>|
+| **Flow** |1.The user presses an icon on the map <br>2.Program shows the task detail <br>|
+| **Exceptions** |4: User has no internet connection<br>| |
+| **Related Artifacts** |Wow3 |
+
+##### Use Case 29: The user can view a specific task on the map whenever the user can view the task detail
+|  Category | Description | 
+|---|---| 
+| **Participating Actors** |User  |
+| **Goal** |The user can view a specific task location on the map when he can view the task details |
+| **Trigger** |Click on 'View map' button from the page showing the task details|
+| **PreCondition** |1. The user is viewing the task details|
+| **PostCondition**|1.The task location is shown on the map|
+| **Flow** |1. The user press 'view map' button <br>2.Program shows the map and an icon displaying the location of the task<br>|
 | **Exceptions** |4: User has no internet connection<br>| |
 | **Related Artifacts** |Wow3 |
 
@@ -335,8 +347,8 @@
 |  Category | Description | 
 |---|---| 
 | **Participating Actors** |Requester |
-| **Goal** |The Requester |
-| **Trigger** |Requester|
+| **Goal** |The requester can take photo by camera and post the photo directly |
+| **Trigger** |Requester press the icon of camera when posting new task|
 | **PreCondition** |1. The requester has a new task to post<br> |
 | **PostCondition**|The photo taken by the camera is saved into task.|
 | **Flow** |1. The requester press 'Post New Task' button<br>2. The system displays the page to post new task<br>3.The requester press camera icon <br>4. The photo is directly added in the new task|
